@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="550.0" minWidth="850.0" prefHeight="680.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jociel.marketplace.PagamentoController">
+
+   <!-- ===================== TOPO: voltar ===================== -->
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #777CD9;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="30.0" right="30.0" top="15.0" />
+         </padding>
+         <children>
+            <Button fx:id="botaoVoltar" mnemonicParsing="false" onAction="#aoVoltar" style="-fx-background-color: transparent;">
+               <graphic>
+                  <FontIcon iconColor="WHITE" iconLiteral="mdi2a-arrow-left" iconSize="24" />
+               </graphic>
+            </Button>
+            <Label text="Finalizar compra" textFill="WHITE">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+   </top>
+
+   <!-- ===================== CENTRO: formulário + resumo ===================== -->
+   <center>
+      <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" BorderPane.alignment="CENTER">
+         <content>
+            <HBox spacing="30.0">
+               <padding>
+                  <Insets bottom="30.0" left="40.0" right="40.0" top="25.0" />
+               </padding>
+               <children>
+
+                  <!-- ============ Formulário ============ -->
+                  <VBox maxWidth="1.7976931348623157E308" minWidth="320.0" spacing="18.0" HBox.hgrow="ALWAYS">
+                     <children>
+
+                        <Label text="Endereço de entrega">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="campoEndereco" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="Rua, número, bairro" />
+                        <HBox spacing="12.0">
+                           <children>
+                              <TextField fx:id="campoCidade" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="Cidade" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="campoCep" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="CEP" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+
+                        <Separator>
+                           <VBox.margin>
+                              <Insets bottom="5.0" top="10.0" />
+                           </VBox.margin>
+                        </Separator>
+
+                        <Label text="Dados do cartão">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+
+                        <VBox alignment="CENTER" prefHeight="130.0" spacing="4.0" style="-fx-background-color: #777CD9; -fx-background-radius: 12;">
+                           <padding>
+                              <Insets left="20.0" right="20.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308">
+                                 <children>
+                                    <FontIcon iconColor="WHITE" iconLiteral="mdi2c-credit-card-outline" iconSize="26" />
+                                 </children>
+                              </HBox>
+                              <Label fx:id="labelPreviewNumero" text="•••• •••• •••• ••••" textFill="WHITE">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="10.0" top="15.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308">
+                                 <children>
+                                    <Label fx:id="labelPreviewNome" text="NOME NO CARTÃO" textFill="#EEEDFE" />
+                                    <HBox HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="labelPreviewValidade" text="MM/AA" textFill="#EEEDFE" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <TextField fx:id="campoNumeroCartao" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="Número do cartão" />
+                        <TextField fx:id="campoNomeCartao" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="Nome impresso no cartão" />
+
+                        <HBox spacing="12.0">
+                           <children>
+                              <TextField fx:id="campoValidade" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="MM/AA" HBox.hgrow="ALWAYS" />
+                              <TextField fx:id="campoCvv" maxWidth="1.7976931348623157E308" prefHeight="42.0" promptText="CVV" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+
+                     </children>
+                  </VBox>
+
+                  <!-- ============ Resumo do pedido ============ -->
+                  <VBox maxWidth="1.7976931348623157E308" minWidth="280.0" prefWidth="300.0" spacing="12.0" style="-fx-background-color: #F2E1D8; -fx-background-radius: 12;">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <children>
+                        <Label text="Resumo do pedido">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+
+                        <GridPane hgap="10.0" vgap="10.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="ALWAYS" />
+                              <ColumnConstraints halignment="RIGHT" />
+                           </columnConstraints>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                           <children>
+                              <Label text="Subtotal" GridPane.rowIndex="0" />
+                              <Label fx:id="labelSubtotal" text="R\$ 199,90" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Frete" GridPane.rowIndex="1" />
+                              <Label fx:id="labelFrete" text="R\$ 15,00" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Desconto" GridPane.rowIndex="2" />
+                              <Label fx:id="labelDesconto" text="- R\$ 0,00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+
+                        <Separator>
+                           <VBox.margin>
+                              <Insets bottom="5.0" top="5.0" />
+                           </VBox.margin>
+                        </Separator>
+
+                        <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308">
+                           <children>
+                              <Label text="Total" />
+                              <HBox HBox.hgrow="ALWAYS" />
+                              <Label fx:id="labelTotal" text="R\$ 214,90" textFill="#534AB7">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+
+                        <Button fx:id="botaoConfirmarPagamento" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#aoConfirmarPagamento" prefHeight="48.0" style="-fx-background-color: #777CD9; -fx-text-fill: white; -fx-background-radius: 6;" text="Confirmar pagamento">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </Button>
+
+                        <HBox alignment="CENTER" spacing="6.0">
+                           <children>
+                              <FontIcon iconColor="#5f5e5a" iconLiteral="mdi2l-lock-outline" iconSize="14" />
+                              <Label text="Pagamento seguro" textFill="#5f5e5a" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+               </children>
+            </HBox>
+         </content>
+      </ScrollPane>
+   </center>
+
+</BorderPane>

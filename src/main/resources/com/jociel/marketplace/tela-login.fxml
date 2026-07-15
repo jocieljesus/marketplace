@@ -10,9 +10,11 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.jociel.marketplace.LoginController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="400.0" minWidth="600.0" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.jociel.marketplace.LoginController">
    <children>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="400.0" style="-fx-background-color: #777CD9;" HBox.hgrow="ALWAYS">
+      <VBox alignment="CENTER" style="-fx-background-color: #777CD9;" HBox.hgrow="ALWAYS">
          <children>
             <FontIcon iconLiteral="mdi2s-shopping-search" iconSize="100" />
             <Label text="MARKETPLACE">
@@ -22,9 +24,9 @@
             </Label>
          </children>
       </VBox>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="400.0" style="-fx-background-color: #F2E1D8;" HBox.hgrow="ALWAYS">
+      <VBox alignment="CENTER" style="-fx-background-color: #F2E1D8;" HBox.hgrow="ALWAYS">
          <children>
-            <VBox alignment="CENTER" prefHeight="254.0" prefWidth="400.0" style="-fx-background-color: #F2E1D8;" VBox.vgrow="ALWAYS">
+            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" style="-fx-background-color: #F2E1D8;" VBox.vgrow="ALWAYS">
                <children>
                   <Label text="Acesse sua Conta">
                      <font>
@@ -34,20 +36,20 @@
                         <Insets bottom="20.0" />
                      </VBox.margin>
                   </Label>
-                  <TextField fx:id="email" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="200.0" prefHeight="50.0" prefWidth="300.0" promptText="Informe seu email">
+                  <TextField fx:id="email"  maxWidth="1.7976931348623157E308" minWidth="200.0" prefHeight="50.0" prefWidth="300.0" promptText="Informe seu email" VBox.vgrow="NEVER">
                      <VBox.margin>
                         <Insets bottom="20.0" />
                      </VBox.margin>
                   </TextField>
-                  <PasswordField fx:id="senha" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="300.0" promptText="Informe sua senha ">
+                  <PasswordField fx:id="senha" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="300.0" promptText="Informe sua senha " VBox.vgrow="NEVER">
                      <VBox.margin>
                         <Insets bottom="30.0" />
                      </VBox.margin>
                   </PasswordField>
-                  <Button fx:id="botaoAcessar" mnemonicParsing="false" onAction="#aoAcessar" prefHeight="50.0" prefWidth="192.0" style="-fx-background-color: #777CD9; -fx-background-radius: 5;" text="Acessar" VBox.vgrow="ALWAYS" />
+                  <Button fx:id="botaoAcessar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#aoAcessar" prefHeight="50.0" style="-fx-background-color: #777CD9; -fx-background-radius: 5;" text="Acessar" VBox.vgrow="NEVER" />
                </children>
                <padding>
-                  <Insets left="50.0" right="50.0" />
+                  <Insets left="80.0" right="80.0" />
                </padding>
             </VBox>
          </children>
